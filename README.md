@@ -106,6 +106,10 @@ Copy each `.env.example` file to `.env` in its service directory and provide the
 
 Keep credentials and API keys private. Do not commit populated `.env` files or service account credentials.
 
+### Vercel Frontend Deployment
+
+Deploy the `frontend` directory as the Vercel project root. Set the Firebase web app variables from `frontend/.env.example` in the Vercel project’s Environment Variables for Production, then redeploy. The frontend’s `vercel.json` sends `/api/v1/*` requests to the existing backend through a same-origin rewrite, so the browser does not need a new backend CORS origin. The Backend and image-detection deployments remain separate.
+
 ## Running and Build Commands
 
 Run each service using the commands above. The frontend development server is provided by Vite; the FastAPI development server is available at `http://127.0.0.1:8000` (API documentation at `/docs`). Build the frontend with `npm run build` from `frontend`. The image service provides `npm run typecheck` and `npm run service` from `image-detection`.

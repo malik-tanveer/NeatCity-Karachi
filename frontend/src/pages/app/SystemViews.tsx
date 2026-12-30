@@ -39,6 +39,7 @@ import {
   formatDateTime,
   formatDistrictLabel,
   formatRelativeTime,
+  validateImageUpload,
 } from "../../lib/domain";
 import { dateStamp, downloadCsv } from "../../lib/exportReports";
 
@@ -1018,6 +1019,20 @@ export function WasteDetectionPage({ user }: { user: ApiUser }) {
     }
   };
 
+  const chooseImage = (next: File | null) => {
+    setError("");
+    setResult(null);
+    if (next) {
+      const validationError = validateImageUpload(next);
+      if (validationError) {
+        setFile(null);
+        setError(validationError);
+        return;
+      }
+    }
+    setFile(next);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -1095,21 +1110,34 @@ export function WasteDetectionPage({ user }: { user: ApiUser }) {
           <div className="flex min-h-60 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 text-center">
             <CameraCapture
               preview={preview || undefined}
-              onCapture={(next) => {
-                setError("");
-                setResult(null);
-                setFile(next);
-              }}
-              onClear={() => {
-                setFile(null);
-                setResult(null);
-                setError("");
-              }}
+              onCapture={chooseImage}
+              onClear={() => chooseImage(null)}
             />
             <span className="mt-3 text-xs text-slate-500">
               Captured photo is analyzed in memory and not stored by this tool.
             </span>
           </div>
+
+          <div className="flex items-center gap-3">
+            <div className="h-px flex-1 bg-slate-200" />
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">or upload a file</span>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+          <label htmlFor="waste-image-upload" className={`nc-btn-outline w-full cursor-pointer justify-center ${busy ? "pointer-events-none opacity-50" : ""}`}>
+            <Upload className="h-4 w-4" /> Choose image from device
+          </label>
+          <input
+            id="waste-image-upload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            disabled={busy}
+            onChange={(event) => {
+              chooseImage(event.target.files?.[0] || null);
+              event.target.value = "";
+            }}
+          />
+          <p className="text-center text-[11px] text-slate-500">JPEG, PNG, or WebP · up to 4 MB</p>
 
           {error && <ErrorBanner message={error} />}
 

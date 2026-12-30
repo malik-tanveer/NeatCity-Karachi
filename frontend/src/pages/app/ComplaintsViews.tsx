@@ -48,6 +48,7 @@ import {
   formatDateTime,
   formatDistrictLabel,
   formatRelativeTime,
+  validateImageUpload,
 } from '../../lib/domain';
 import { dateStamp, downloadCsv, downloadJson } from '../../lib/exportReports';
 
@@ -494,6 +495,24 @@ export function ComplaintFormPage({ user, onNotify }: { user: ApiUser; onNotify:
     }
   };
 
+  const selectComplaintPhoto = (next: File | null) => {
+    setError('');
+    setAiError('');
+    setAiResult(null);
+    if (!next) {
+      setFile(null);
+      return;
+    }
+    const validationError = validateImageUpload(next);
+    if (validationError) {
+      setFile(null);
+      setError(validationError);
+      return;
+    }
+    setFile(next);
+    void runAiCheck(next);
+  };
+
   const wasteConfirmed = aiResult?.image_status === 'waste_detected';
   const noWasteDetected = aiResult?.image_status === 'no_waste_detected';
   const canSubmitCitizen = !photoRequired || wasteConfirmed;
@@ -662,33 +681,47 @@ export function ComplaintFormPage({ user, onNotify }: { user: ApiUser; onNotify:
           {/* Step 1: Photo Upload FIRST (triggers automatic AI detection & auto-fill) */}
           <div>
             <label className="nc-label">
-              1. Take a Waste Photo (JPEG / PNG / WebP · max 4 MB){photoRequired ? ' *' : ' · Optional'}
+              1. Take or Upload a Waste Photo (JPEG / PNG / WebP · max 4 MB){photoRequired ? ' *' : ' · Optional'}
             </label>
             <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 text-center transition hover:border-emerald-500 hover:bg-emerald-50/30">
               {!preview && (
                 <>
                   <Upload className="h-7 w-7 text-slate-400" />
                   <span className="mt-2 text-sm font-semibold text-navy-900">
-                    {photoRequired ? 'Open camera to take a waste photo' : 'Optional — take a photo for AI auto-fill'}
+                    {photoRequired ? 'Take a photo or upload one from your device' : 'Optional — take or upload a photo for AI auto-fill'}
                   </span>
                   <span className="mt-0.5 text-xs text-slate-500">
-                    AI checks the camera photo and fills the complaint details.
+                    AI checks the photo and fills the complaint details.
                   </span>
                 </>
               )}
               <div className="mt-4">
                 <CameraCapture
                   preview={preview || undefined}
-                  onCapture={(next) => {
-                    setAiResult(null);
-                    setAiError('');
-                    setError('');
-                    setFile(next);
-                    void runAiCheck(next);
-                  }}
-                  onClear={() => { setFile(null); setAiResult(null); setAiError(''); setError(''); }}
+                  onCapture={selectComplaintPhoto}
+                  onClear={() => selectComplaintPhoto(null)}
+                  disabled={aiBusy || submitting}
                 />
               </div>
+              <div className="mt-4 flex items-center gap-3">
+                <div className="h-px flex-1 bg-slate-200" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">or choose a file</span>
+                <div className="h-px flex-1 bg-slate-200" />
+              </div>
+              <label htmlFor="complaint-waste-photo" className={`nc-btn-outline mt-4 w-full cursor-pointer justify-center ${aiBusy || submitting ? 'pointer-events-none opacity-50' : ''}`}>
+                <Upload className="h-4 w-4" /> Upload image from device
+              </label>
+              <input
+                id="complaint-waste-photo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                disabled={aiBusy || submitting}
+                onChange={(event) => {
+                  selectComplaintPhoto(event.target.files?.[0] || null);
+                  event.target.value = '';
+                }}
+              />
             </div>
           </div>
 
