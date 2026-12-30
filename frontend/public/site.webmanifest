@@ -1,0 +1,16 @@
+{
+  "name": "NeatCity",
+  "short_name": "NeatCity",
+  "description": "Civic waste reporting and operations platform for Karachi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#278456",
+  "icons": [
+    {
+      "src": "/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

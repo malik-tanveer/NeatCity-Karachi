@@ -1,91 +1,74 @@
 # NeatCity
 
-**A civic waste management and AI-assisted recycling platform for Karachi.**
+**A Student-Developed Smart Civic Waste Management Platform**
 
-NeatCity connects citizens, district team leaders, staff, and administrators in one platform for reporting waste complaints, assigning cleaning tasks, tracking resolution, viewing operations data, and analyzing waste photographs with Gemini-powered AI.
+NeatCity is a student-developed software project in civic technology and waste management. It brings citizen reporting, waste image analysis, district coordination, field task management, and evidence-based review into one digital platform. The current project is modeled around Karachi districts and is intended for academic demonstration and continued development.
 
-## Tech Stack
+## Problem Statement
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query
-- **Backend:** Python, FastAPI, Firebase Admin SDK
-- **Database & Auth:** Firebase Authentication, Cloud Firestore
-- **AI:** Gemini API with a separate image-detection service
-- **Maps:** Google Maps JavaScript API
+Waste complaint reporting and follow-up can be fragmented. Citizens may have limited visibility into progress, while administrative and field teams need a consistent way to review reports, coordinate work, and confirm completion. NeatCity explores how a centralized application can connect these steps and retain a clear status history.
+
+## Objectives
+
+- Improve the structure of waste complaint reporting and tracking.
+- Support waste identification using the existing AI/ML image analysis integration.
+- Coordinate complaint review and work across districts.
+- Streamline staff task assignment and progress updates.
+- Keep before-and-after visual evidence with completed work.
+- Support transparency and accountability through role-based access and human verification.
+
+## Features
+
+- Citizen accounts and waste complaint reporting with location and image information.
+- Complaint review, status tracking, and citizen notifications.
+- District-scoped administration and coordination.
+- Role-based portals for Admin, Team Leader, Staff, and Citizen users.
+- Staff task assignment, execution updates, and completion submission.
+- Before-and-after photo evidence and authorized complaint verification.
+- Administrative dashboards, maps, analytics, audit history, and system settings.
+- Public information pages for project details, features, team, help, and contact.
+
+## AI/ML Capabilities
+
+NeatCity includes an image-detection service that integrates with Google Gemini. When configured with a valid API key and a reachable model, it analyzes submitted waste imagery and can return waste identification and related classification guidance. This output is advisory: it does not approve complaints, assign tasks, or verify completed work. Availability depends on the image service configuration and external model access.
+
+## Technology Stack
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Recharts, and Framer Motion
+- **Backend:** Python, FastAPI, Pydantic, Firebase Admin SDK
+- **Authentication and data:** Firebase Authentication and Cloud Firestore
+- **Image analysis:** Node.js, TypeScript, Google Gen AI SDK (Gemini)
+- **Maps:** Google Maps JavaScript API integration
 - **Hosting:** Firebase Hosting and Vercel
 
-## Live Project
+## Application Architecture
 
-- Frontend: [neatcity1.web.app](https://neatcity1.web.app)
-- Backend API: [backend-agm3.vercel.app](https://backend-agm3.vercel.app)
-- API Documentation: [backend-agm3.vercel.app/docs](https://backend-agm3.vercel.app/docs)
-- Image Detection: [image-detection-neat-city.vercel.app](https://image-detection-neat-city.vercel.app)
-
-## How It Works
-
-1. **Citizen Registration**
-   - A citizen creates an account and verifies email.
-   - The citizen profile is activated and the user can submit reports.
-
-2. **Complaint Submission**
-   - Citizens submit waste complaints with a description, location, district, category, priority, and optional photograph.
-   - Complaints appear in the relevant operational workflow.
-
-3. **Admin / Team Leader Review**
-   - Reviewers inspect and update complaint status.
-   - A complaint can move through submitted, under review, approved, in progress, resolved, rejected, or closed states.
-
-4. **Cleaning Task Assignment**
-   - Approved complaints can be converted into cleaning tasks.
-   - Tasks can remain available or be assigned to active district staff.
-
-5. **Field Execution**
-   - Staff accept or update assigned tasks and submit before/after evidence.
-   - Team leaders or administrators verify completion or request rework.
-
-6. **AI Waste Assistance**
-   - Authorized users upload a photograph to the waste scanner.
-   - The separate image-detection service sends the image to Gemini for waste classification.
-   - Results are advisory and require human review.
-
-7. **Monitoring & Governance**
-   - Dashboards, district maps, analytics, notifications, audit logs, invitations, and system settings support oversight.
-
-## System Flow
+The React client provides the public website and role-based application portals. Firebase Authentication supplies user identity; authenticated requests are sent to the FastAPI backend, which applies server-side authorization and works with Cloud Firestore. The separate image-detection service provides AI-assisted image analysis when configured. Maps and Places features depend on a configured Google Maps key.
 
 ```text
-Citizen
-   |
-   | Register / Verify Email / Submit Complaint
-   v
-Firebase Authentication --------> NeatCity Frontend
-                                      |
-                                      | Firebase ID Token
-                                      v
-                               FastAPI Backend
-                                      |
-                      +---------------+---------------+
-                      |                               |
-                      v                               v
-                 Cloud Firestore                 Image Detection Adapter
-                 (profiles, reports, tasks,       |
-                  notifications, audit logs)       | Gemini API
-                                                      v
-                                                AI Classification
-                      |
-                      v
-Admin / Team Leader / Staff Reviews and Resolves
+Browser (React / TypeScript)
+   |-- Firebase Authentication
+   |-- FastAPI REST API (authenticated requests)
+          |-- Firebase Admin SDK / Cloud Firestore
+          |-- Image Detection service (Gemini, when configured)
+   |-- Google Maps JavaScript API (when configured)
 ```
 
-## Repository Structure
+The application has role-specific Admin, Team Leader, Staff, and Citizen dashboards. Complaint review and field task execution use separate status workflows. Staff submit completion evidence, and authorized personnel perform verification.
+
+## Project Structure
 
 ```text
-frontend/          Public website and role-based portal
-backend/           FastAPI REST API and Firebase integration
+frontend/          React public website and role-based application
+Backend/           FastAPI REST API and Firebase integration
 image-detection/   Gemini-powered image analysis service
-Project-Brief/     Hackathon task briefs and project reference material
+Project-Brief/     Project requirements and reference material
+README.md          Project overview and setup guide
 ```
 
-## Local Setup
+## Installation Instructions
+
+Install Node.js and npm, and Python 3.10 or later. Use a separate terminal for each service.
 
 ### Frontend
 
@@ -95,21 +78,17 @@ npm install
 npm run dev
 ```
 
-Copy `frontend/.env.example` to `frontend/.env` and configure the Firebase web app, Google Maps key, and backend API URL.
-
 ### Backend
 
 ```powershell
-cd backend
+cd Backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Copy `backend/.env.example` to `backend/.env` and configure Firebase Admin credentials and the AI adapter URL.
-
-### Image Detection
+### Image Detection Service
 
 ```powershell
 cd image-detection
@@ -117,26 +96,24 @@ npm install
 npm run service
 ```
 
-Copy `image-detection/.env.example` to `image-detection/.env` and configure `GEMINI_API_KEY`.
+## Environment Configuration
 
-## Build
+Copy each `.env.example` file to `.env` in its service directory and provide the values for your own development or deployment environment.
 
-```powershell
-cd frontend
-npm run build
+- `frontend/.env.example`: Firebase web configuration, backend API URL, and optional Google Maps API key.
+- `Backend/.env.example`: Firebase Admin configuration and image-detection adapter URL/settings.
+- `image-detection/.env.example`: Gemini API key and service configuration.
 
-cd ..\backend
-python -m pytest -q
+Keep credentials and API keys private. Do not commit populated `.env` files or service account credentials.
 
-cd ..\image-detection
-npm run typecheck
-```
+## Running and Build Commands
 
-## Collaborators
+Run each service using the commands above. The frontend development server is provided by Vite; the FastAPI development server is available at `http://127.0.0.1:8000` (API documentation at `/docs`). Build the frontend with `npm run build` from `frontend`. The image service provides `npm run typecheck` and `npm run service` from `image-detection`.
 
-- [Malik Tanveer](https://github.com/malik-tanveer)
-- [Sohail Ahmed](https://github.com/sohailahmed)
+## Team Information
 
-## Security
+NeatCity was developed by student developers Malik Tanveer and Sohail Ahmed. See the project website's Our Team page for the available member profiles and links.
 
-Do not commit Firebase service-account credentials, Gemini API keys, adapter secrets, or other environment secrets.
+## Future Improvements
+
+Potential next steps include improving accessibility and usability through user feedback, expanding automated workflow and integration coverage, improving AI-assisted classification evaluation, and exploring additional notification and reporting options. These are future directions and are not represented as completed features.

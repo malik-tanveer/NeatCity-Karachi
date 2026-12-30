@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /app/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /accept-invite
+
+Sitemap: https://neatcity1.web.app/sitemap.xml

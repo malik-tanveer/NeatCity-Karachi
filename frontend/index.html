@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('neatcity-theme') === 'light' ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Malik Tanveer and Sohail Ahmed" />
+    <meta name="keywords" content="NeatCity, Karachi waste management, civic waste platform, waste complaints, cleaning tasks, recycling, civic operations" />
+    <meta name="theme-color" content="#0b1520" />
+    <link rel="canonical" href="https://neatcity1.web.app/" />
+    <meta property="og:title" content="NeatCity — Smarter Waste Management. Cleaner Communities." />
+    <meta property="og:description" content="A student-developed smart civic waste management platform for reporting, waste identification, district coordination, and field operations." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://neatcity1.web.app/" />
+    <meta property="og:site_name" content="NeatCity" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:image" content="https://neatcity1.web.app/logo.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NeatCity — Smarter Waste Management. Cleaner Communities." />
+    <meta name="twitter:description" content="A student-developed civic waste reporting and operations platform for Karachi." />
+    <meta name="twitter:image" content="https://neatcity1.web.app/logo.webp" />
+    <meta
+      name="description"
+      content="NeatCity — Smarter Waste Management. Cleaner Communities. A student-developed civic technology platform connecting waste reporting, district operations, and evidence-based review."
+    />
+    <link rel="icon" href="/logo.webp" type="image/webp" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NeatCity",
+        "url": "https://neatcity1.web.app/",
+        "logo": "https://neatcity1.web.app/logo.webp",
+        "description": "A student-developed smart civic waste management platform for Karachi.",
+        "areaServed": {
+          "@type": "City",
+          "name": "Karachi"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>NeatCity — Smarter Waste Management. Cleaner Communities.</title>
+  </head>
+  <body class="bg-[#f6f8f7] text-[#0f172a] antialiased selection:bg-emerald-100 selection:text-emerald-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
